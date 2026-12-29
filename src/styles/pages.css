@@ -18,12 +18,10 @@
   bottom: 0;
   width: min(760px, 68vw);
   height: min(740px, 95vh);
-  background: radial-gradient(
-    ellipse 62% 60% at 54% 58%,
-    rgba(190, 20, 30, 0.34) 0%,
-    rgba(110, 10, 18, 0.14) 44%,
-    transparent 74%
-  );
+  background: radial-gradient(ellipse 62% 60% at 54% 58%,
+      rgba(190, 20, 30, 0.34) 0%,
+      rgba(110, 10, 18, 0.14) 44%,
+      transparent 74%);
   filter: blur(55px);
   pointer-events: none;
   z-index: 0;
@@ -39,7 +37,7 @@
   gap: clamp(1.5rem, 4vw, 3.5rem);
 }
 
-.cinema-hero-grid > * {
+.cinema-hero-grid>* {
   min-width: 0;
 }
 
@@ -193,12 +191,10 @@
   height: 78%;
   transform: translate(-50%, -50%) translateZ(-36px);
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(210, 22, 32, 0.34) 0%,
-    rgba(110, 10, 18, 0.14) 44%,
-    transparent 74%
-  );
+  background: radial-gradient(circle,
+      rgba(210, 22, 32, 0.34) 0%,
+      rgba(110, 10, 18, 0.14) 44%,
+      transparent 74%);
   filter: blur(42px);
   pointer-events: none;
 }
@@ -634,8 +630,8 @@
   gap: 1.4rem;
 }
 
-.poster-grid-3 > *,
-.poster-grid-2 > * {
+.poster-grid-3>*,
+.poster-grid-2>* {
   min-width: 0;
 }
 
@@ -750,6 +746,10 @@
   color: var(--text-muted);
   margin-bottom: 1.25rem;
   transition: color 180ms ease;
+}
+
+.detail-top .section-label {
+  display: block;
 }
 
 .back-text-link:hover {
@@ -1036,6 +1036,7 @@
   .explore-row {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
   .clean-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1046,37 +1047,46 @@
     min-height: auto;
     align-items: stretch;
   }
+
   .cinema-hero-grid {
     grid-template-columns: 1fr;
     gap: 0.5rem;
   }
+
   .cinema-hero-portrait {
     order: -1;
     justify-content: center;
   }
+
   .portrait-3d-stage {
     height: min(48vh, 430px);
   }
+
   .portrait-3d-trigger {
     right: 50%;
     transform: translateX(50%);
     bottom: 0.5rem;
   }
+
   .cinema-hero-copy {
     padding-bottom: 2.5rem;
   }
+
   .full-story-grid,
   .detail-split,
   .contact-split {
     grid-template-columns: 1fr;
   }
+
   .resume-sidebar {
     position: static;
   }
+
   .poster-grid-3,
   .clean-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .arch-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1086,6 +1096,7 @@
   .explore-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
   .poster-grid-3,
   .poster-grid-2,
   .clean-grid-3,
@@ -1095,6 +1106,7 @@
   .arch-row {
     grid-template-columns: 1fr;
   }
+
   .hero-icon-links {
     margin-left: 0;
   }
@@ -1104,6 +1116,7 @@
   .explore-row {
     grid-template-columns: 1fr;
   }
+
   .intro-portrait-stage {
     height: min(50vh, 390px);
   }
