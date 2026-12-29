@@ -1,0 +1,676 @@
+/* =========================================================================
+   COMPONENTS: FLOATING TEXT HEADER, VIDEO INTRO, CURSOR, BUTTONS, CARDS
+   ========================================================================= */
+
+/* --- Precision Video-Matched Cursor (tiny crisp warm-white dot) --- */
+.video-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f5f5f7;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  transition: width 200ms var(--ease-cinema), height 200ms var(--ease-cinema),
+    background-color 200ms ease, border-color 200ms ease, opacity 200ms ease;
+  border: 1px solid transparent;
+}
+
+.video-cursor.is-hover {
+  width: 28px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.16);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .video-cursor {
+    display: none !important;
+  }
+}
+
+/* --- Streaming-Style Minimal Buttons --- */
+.c-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.72rem 1.45rem;
+  border-radius: var(--radius-xs);
+  transition: transform 180ms var(--ease-cinema), background-color 180ms ease,
+    border-color 180ms ease, opacity 180ms ease;
+  white-space: nowrap;
+  min-height: 42px;
+}
+
+.c-btn-white {
+  background: #f5f5f7;
+  color: #09090b;
+  border: 1px solid #f5f5f7;
+}
+
+.c-btn-white:hover {
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.c-btn-ghost {
+  background: rgba(255, 255, 255, 0.09);
+  color: #f5f5f7;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.c-btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.42);
+  transform: translateY(-1px);
+}
+
+.c-btn-outline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--line-medium);
+}
+
+.c-btn-outline:hover {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.52);
+}
+
+.c-btn-sm {
+  font-size: 0.8rem;
+  padding: 0.48rem 0.95rem;
+  min-height: 36px;
+}
+
+.c-btn-pill {
+  border-radius: var(--radius-pill);
+  padding: 0.72rem 1.75rem;
+}
+
+/* --- Futuristic Transparent Text-Only Header (Exact Image 3 match) --- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: var(--z-header);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  pointer-events: none;
+  transition: background 280ms ease;
+}
+
+/* Soft invisible gradient scrim ONLY when scrolled — zero box, zero border */
+.site-header.scrolled {
+  background: linear-gradient(180deg, rgba(6, 6, 8, 0.86) 0%, rgba(6, 6, 8, 0) 100%);
+}
+
+.header-nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.85rem, 2.2vw, 2rem);
+  padding-inline: 1.5rem;
+}
+
+.header-link-group {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(0.85rem, 2.2vw, 2rem);
+}
+
+.header-link {
+  position: relative;
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.62);
+  transition: color 180ms ease, letter-spacing 220ms var(--ease-cinema);
+  padding-block: 0.28rem;
+  white-space: nowrap;
+}
+
+.header-link:hover,
+.header-link.active {
+  color: #ffffff;
+}
+
+.header-link-underline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: var(--crimson);
+}
+
+/* Tiny crisp white separator dot matching Image 3 */
+.header-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+}
+
+/* Mobile minimal trigger */
+.mobile-header-bar {
+  display: none;
+  pointer-events: auto;
+  width: 100%;
+  padding-inline: 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-brand-text {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+
+.mobile-menu-trigger {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f5f5f7;
+  padding: 0.45rem 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (max-width: 860px) {
+  .header-nav {
+    display: none;
+  }
+  .mobile-header-bar {
+    display: flex;
+  }
+}
+
+/* Fullscreen Mobile Text Overlay */
+.mobile-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-overlay-menu);
+  background: rgba(6, 6, 8, 0.96);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.4rem 1.75rem 2.5rem;
+}
+
+.mobile-overlay-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobile-overlay-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.mobile-overlay-link {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 11vw, 3.6rem);
+  letter-spacing: 0.06em;
+  line-height: 1.04;
+  color: rgba(245, 245, 247, 0.5);
+  transition: color 180ms ease, transform 200ms var(--ease-cinema);
+}
+
+.mobile-overlay-link:hover,
+.mobile-overlay-link.active {
+  color: #ffffff;
+  transform: translateX(8px);
+}
+
+.mobile-overlay-link.active::before {
+  content: '• ';
+  color: var(--crimson);
+}
+
+.mobile-overlay-foot {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+/* --- Cinematic Streaming Intro (Exact Storyboard Strip 1 Match) --- */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  background: #060608;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+
+.intro-crimson-aura {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(760px, 110vw);
+  height: min(640px, 90vh);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(190, 18, 28, 0.34) 0%,
+    rgba(110, 10, 18, 0.16) 40%,
+    transparent 72%
+  );
+  filter: blur(48px);
+  pointer-events: none;
+}
+
+.intro-skip-text {
+  position: fixed;
+  top: 1.65rem;
+  right: 2rem;
+  z-index: 20;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  transition: color 180ms ease;
+}
+
+.intro-skip-text:hover {
+  color: #ffffff;
+}
+
+/* Centered eyebrow for Beat 1 */
+.intro-original {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 1.15vw, 0.86rem);
+  font-weight: 500;
+  letter-spacing: 0.52em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Giant condensed wordmark that zooms from blur → focus, then lifts up */
+.intro-wordmark-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 6;
+  pointer-events: none;
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+.intro-wordmark {
+  font-family: var(--font-display);
+  font-size: clamp(4.6rem, 17vw, 13.5rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 0.9;
+  color: #f7f7f9;
+  text-shadow: 0 22px 60px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+  will-change: transform, opacity, filter;
+}
+
+.intro-series-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.68rem, 1.1vw, 0.84rem);
+  font-weight: 600;
+  letter-spacing: 0.48em;
+  text-transform: uppercase;
+  color: var(--crimson);
+  margin-top: 0.35rem;
+}
+
+/* Seamless portrait rising from bottom with bottom fade — NO box frame */
+.intro-portrait-stage {
+  position: relative;
+  z-index: 8;
+  width: min(500px, 84vw);
+  height: min(62vh, 560px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.intro-portrait-stage img {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: contrast(1.04) brightness(0.96);
+  mask-image: linear-gradient(180deg, black 68%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, black 68%, transparent 100%);
+}
+
+/* Bottom Play trigger & role line (exact Frame 5 match) */
+.intro-cta-dock {
+  position: absolute;
+  bottom: clamp(1.75rem, 5vh, 3.2rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+  width: 100%;
+  padding-inline: 1rem;
+}
+
+.intro-role-micro {
+  font-family: var(--font-mono);
+  font-size: clamp(0.64rem, 1vw, 0.72rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 247, 0.72);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
+
+/* --- Resume Modal --- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  background: rgba(4, 4, 6, 0.82);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+}
+
+.modal-card {
+  width: min(470px, 100%);
+  background: #101014;
+  border: 1px solid var(--line-medium);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: color 180ms ease;
+}
+
+.modal-close:hover {
+  color: #fff;
+}
+
+.modal-card h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.modal-card p {
+  margin-top: 0.65rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.modal-code-box {
+  margin-top: 1rem;
+  padding: 0.7rem 0.95rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: #f5f5f7;
+  overflow-x: auto;
+}
+
+.modal-actions {
+  margin-top: 1.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+
+/* --- Ultra-Minimal Single-Line Credits Strip (Replaces bulky footer) --- */
+.credits-bar {
+  border-top: 1px solid var(--line-subtle);
+  padding: 1.4rem 0;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.credits-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.credits-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.credits-links a,
+.credits-links button {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 180ms ease;
+}
+
+.credits-links a:hover,
+.credits-links button:hover {
+  color: #f5f5f7;
+}
+
+/* --- Project & Freelance Editorial Poster Cards --- */
+.poster-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0e0e11;
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: transform 280ms var(--ease-cinema), border-color 280ms ease;
+}
+
+.poster-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.poster-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #060608;
+}
+
+.poster-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 600ms var(--ease-cinema);
+}
+
+.poster-media.top-crop img {
+  object-position: top center;
+}
+
+.poster-card:hover .poster-media img {
+  transform: scale(1.04);
+}
+
+.poster-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(14, 14, 17, 0.85) 100%);
+  pointer-events: none;
+}
+
+.poster-play-badge {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.85rem;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--crimson);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(6px) scale(0.92);
+  transition: opacity 220ms ease, transform 240ms var(--ease-cinema);
+}
+
+.poster-card:hover .poster-play-badge {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.poster-body {
+  padding: 1.25rem 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0.5rem;
+}
+
+.poster-meta-line {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.poster-meta-status {
+  color: #d4d4d8;
+}
+
+.poster-meta-status.is-dev {
+  color: #eab308;
+}
+
+.poster-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.02;
+  color: #f5f5f7;
+}
+
+.poster-desc {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.58;
+}
+
+.poster-stack {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.poster-inline-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.poster-inline-links a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 180ms ease;
+}
+
+.poster-inline-links a:hover {
+  color: #ffffff;
+}

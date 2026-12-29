@@ -1,0 +1,55 @@
+/* =========================================================================
+   NAVIN V — STREAMING-ORIGINAL CINEMATIC DESIGN TOKENS
+   Obsidian black + surgical cinema crimson + crisp white typography
+   ========================================================================= */
+
+:root {
+  /* Core Surfaces */
+  --bg-void: #050507;
+  --bg-primary: #08080a;
+  --bg-surface: #111114;
+  --bg-elevated: #17171b;
+  --bg-paper: #101013;
+
+  /* Restrained Cinema Accent */
+  --crimson: #e50914;
+  --crimson-deep: #8f0c14;
+  --crimson-soft: rgba(229, 9, 20, 0.14);
+  --crimson-border: rgba(229, 9, 20, 0.42);
+
+  /* Typography Colors */
+  --text-primary: #f5f5f7;
+  --text-secondary: #b8b8c0;
+  --text-muted: #7a7a84;
+  --text-dim: #4c4c54;
+
+  /* Hairlines */
+  --line-subtle: rgba(255, 255, 255, 0.08);
+  --line-medium: rgba(255, 255, 255, 0.16);
+  --line-strong: rgba(255, 255, 255, 0.28);
+
+  /* Font Families */
+  --font-display: 'Bebas Neue', 'Impact', sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout */
+  --container-max: 1360px;
+  --container-narrow: 1080px;
+  --header-height: 76px;
+  --ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Radius — sharp refined editorial corners */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 9999px;
+
+  /* Z-layers */
+  --z-base: 1;
+  --z-header: 100;
+  --z-overlay-menu: 150;
+  --z-modal: 220;
+  --z-intro: 500;
+  --z-cursor: 900;
+}
