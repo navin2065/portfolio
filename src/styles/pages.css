@@ -839,6 +839,109 @@
   object-position: top center;
 }
 
+/* ---------------- MULTI-IMAGE PROJECT SLIDESHOW ---------------- */
+.slideshow-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.slideshow-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--line-medium);
+  background: #060608;
+}
+
+.slideshow-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #08080b;
+}
+
+.slideshow-stage.top-crop img {
+  object-fit: cover;
+  object-position: top center;
+}
+
+.slideshow-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(8, 8, 11, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.slideshow-arrow:hover {
+  background: rgba(229, 9, 20, 0.85);
+  border-color: var(--crimson);
+}
+
+.slideshow-arrow.left {
+  left: 0.9rem;
+}
+
+.slideshow-arrow.right {
+  right: 0.9rem;
+}
+
+.slideshow-counter {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.85rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-xs);
+  background: rgba(8, 8, 11, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #e4e4e7;
+}
+
+.slideshow-thumbs {
+  display: flex;
+  gap: 0.55rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.slideshow-thumb {
+  flex: 0 0 112px;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  border: 1px solid var(--line-subtle);
+  opacity: 0.52;
+  transition: opacity 180ms ease, border-color 180ms ease;
+  background: #060608;
+}
+
+.slideshow-thumb:hover {
+  opacity: 0.85;
+}
+
+.slideshow-thumb.active {
+  opacity: 1;
+  border-color: var(--crimson);
+}
+
+.slideshow-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------------- CONTACT ---------------- */
 .contact-split {
   display: grid;

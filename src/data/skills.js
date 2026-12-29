@@ -75,7 +75,7 @@ export const EXPLORE_CARDS = [
   {
     eyebrow: 'PROJECTS',
     title: 'MY PROJECTS',
-    meta: '5 Enterprise & AI Systems',
+    meta: '4 Products · 8 Academic R&D',
     to: '/projects',
     gradient: 'linear-gradient(135deg, #4b1218 0%, #14080a 100%)',
     accent: '#e50914',
@@ -99,7 +99,7 @@ export const EXPLORE_CARDS = [
   {
     eyebrow: 'FREELANCE',
     title: 'CLIENT WORK',
-    meta: '2 Live Billing Platforms',
+    meta: '6 Live & Client Deployments',
     to: '/freelance',
     gradient: 'linear-gradient(135deg, #12312e 0%, #081211 100%)',
     accent: '#14b8a6',

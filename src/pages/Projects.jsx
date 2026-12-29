@@ -24,7 +24,8 @@ export function Projects() {
           <span className="section-label">Case Studies</span>
           <h1>MY PROJECTS</h1>
           <p>
-            Building scalable applications and solving real-world problems through technology.
+            4 enterprise products and 8 applied academic &amp; IoT R&amp;D projects — each with full
+            screenshot galleries, architecture, and technical breakdowns.
           </p>
         </div>
       </section>

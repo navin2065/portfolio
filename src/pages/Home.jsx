@@ -204,8 +204,8 @@ export function Home() {
               </div>
 
               <div className="resume-block">
-                <div className="resume-block-label">Company Projects</div>
-                {PROJECTS.map((p) => (
+                <div className="resume-block-label">Company &amp; Academic Projects</div>
+                {PROJECTS.slice(0, 6).map((p) => (
                   <div key={p.slug} className="resume-entry">
                     <div className="resume-entry-top">
                       <Link to={`/projects/${p.slug}`} className="resume-entry-title">
@@ -216,17 +216,20 @@ export function Home() {
                     <div className="resume-entry-sub">{p.shortDesc}</div>
                   </div>
                 ))}
+                <Link to="/projects" className="c-btn c-btn-outline c-btn-sm" style={{ marginTop: '0.5rem' }}>
+                  View All {PROJECTS.length} Projects
+                </Link>
               </div>
 
               <div className="resume-block">
-                <div className="resume-block-label">Freelance Projects</div>
+                <div className="resume-block-label">Client &amp; Freelance Projects</div>
                 {FREELANCE_PROJECTS.map((f) => (
                   <div key={f.slug} className="resume-entry">
                     <div className="resume-entry-top">
                       <Link to={`/freelance/${f.slug}`} className="resume-entry-title">
                         {f.client} — {f.title}
                       </Link>
-                      <span className="resume-entry-date">Delivered</span>
+                      <span className="resume-entry-date">Client</span>
                     </div>
                     <div className="resume-entry-sub">{f.shortDesc}</div>
                   </div>
@@ -281,16 +284,16 @@ export function Home() {
           <div className="section-head-row">
             <div>
               <span className="section-label">Selected Works</span>
-              <h2>Projects</h2>
+              <h2>Products &amp; Academic R&amp;D</h2>
             </div>
             <Link to="/projects" className="c-btn c-btn-outline c-btn-sm">
-              View All 5 Projects
+              View All {PROJECTS.length} Projects
             </Link>
           </div>
 
           <div className="poster-grid-3">
-            {PROJECTS.slice(0, 3).map((p, idx) => (
-              <Reveal key={p.slug} delay={idx * 0.06}>
+            {PROJECTS.slice(0, 6).map((p, idx) => (
+              <Reveal key={p.slug} delay={idx * 0.04}>
                 <PosterCard project={p} />
               </Reveal>
             ))}
@@ -300,22 +303,22 @@ export function Home() {
 
       <div className="hairline" />
 
-      {/* 5. FREELANCE WORK */}
+      {/* 5. CLIENT & FREELANCE WORK */}
       <section className="section-space">
         <div className="container">
           <div className="section-head-row">
             <div>
-              <span className="section-label">Client Deliveries</span>
-              <h2>Freelance Work</h2>
+              <span className="section-label">Client Deployments</span>
+              <h2>Client &amp; Freelance Work</h2>
             </div>
             <Link to="/freelance" className="c-btn c-btn-outline c-btn-sm">
-              View Freelance
+              View All {FREELANCE_PROJECTS.length}
             </Link>
           </div>
 
-          <div className="poster-grid-2">
+          <div className="poster-grid-3">
             {FREELANCE_PROJECTS.map((f, idx) => (
-              <Reveal key={f.slug} delay={idx * 0.08}>
+              <Reveal key={f.slug} delay={idx * 0.05}>
                 <FreelancePoster project={f} />
               </Reveal>
             ))}

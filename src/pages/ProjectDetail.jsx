@@ -2,8 +2,8 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
-import { assetUrl } from '../utils/assets';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { ImageSlideshow } from '../components/projects/ImageSlideshow';
 import { NotFound } from './NotFound';
 
 export function ProjectDetail() {
@@ -17,6 +17,7 @@ export function ProjectDetail() {
 
   const prev = idx > 0 ? PROJECTS[idx - 1] : null;
   const next = idx < PROJECTS.length - 1 ? PROJECTS[idx + 1] : null;
+  const gallery = project.images?.length ? project.images : [project.coverImage];
 
   return (
     <>
@@ -31,7 +32,7 @@ export function ProjectDetail() {
           </div>
           <h1
             className="display-heading"
-            style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)', marginTop: '0.45rem' }}
+            style={{ fontSize: 'clamp(2.4rem, 5.6vw, 4.6rem)', marginTop: '0.45rem' }}
           >
             {project.title}
           </h1>
@@ -39,8 +40,8 @@ export function ProjectDetail() {
             {project.shortDesc}
           </p>
 
-          <div className="detail-cover-box">
-            <img src={assetUrl(project.coverImage)} alt={`${project.name} cover artwork`} />
+          <div style={{ marginTop: '1.75rem' }}>
+            <ImageSlideshow images={gallery} title={project.name} />
           </div>
         </div>
       </section>
@@ -50,7 +51,15 @@ export function ProjectDetail() {
           <div className="detail-split">
             <div className="resume-sheet">
               {project.statusNote && (
-                <div className="form-note" style={{ marginTop: 0, marginBottom: '1.5rem', borderColor: 'rgba(234,179,8,0.4)', color: '#fde68a' }}>
+                <div
+                  className="form-note"
+                  style={{
+                    marginTop: 0,
+                    marginBottom: '1.5rem',
+                    borderColor: 'rgba(234,179,8,0.4)',
+                    color: '#fde68a',
+                  }}
+                >
                   {project.statusNote}
                 </div>
               )}
@@ -72,17 +81,10 @@ export function ProjectDetail() {
               </div>
 
               <div className="resume-block">
-                <div className="resume-block-label">My Contribution</div>
+                <div className="resume-block-label">Contribution</div>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', lineHeight: 1.7 }}>
                   {project.contribution}
                 </p>
-                {project.contributionBullets && (
-                  <ul className="resume-bullets">
-                    {project.contributionBullets.map((b) => (
-                      <li key={b}>{b}</li>
-                    ))}
-                  </ul>
-                )}
               </div>
 
               {project.architecture?.length > 0 && (

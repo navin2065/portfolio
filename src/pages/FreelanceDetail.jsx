@@ -2,8 +2,8 @@ import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { FREELANCE_PROJECTS } from '../data/freelance';
-import { assetUrl } from '../utils/assets';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { ImageSlideshow } from '../components/projects/ImageSlideshow';
 import { NotFound } from './NotFound';
 
 export function FreelanceDetail() {
@@ -17,19 +17,20 @@ export function FreelanceDetail() {
 
   const prev = idx > 0 ? FREELANCE_PROJECTS[idx - 1] : null;
   const next = idx < FREELANCE_PROJECTS.length - 1 ? FREELANCE_PROJECTS[idx + 1] : null;
+  const gallery = project.images?.length ? project.images : [project.coverImage];
 
   return (
     <>
       <section className="detail-top">
         <div className="container">
           <Link to="/freelance" className="back-text-link">
-            <ArrowLeft size={14} /> Back to Freelance
+            <ArrowLeft size={14} /> Back to Client Projects
           </Link>
 
-          <div className="section-label">INDEPENDENT CLIENT {project.number}</div>
+          <div className="section-label">CLIENT PROJECT {project.number}</div>
           <h1
             className="display-heading"
-            style={{ fontSize: 'clamp(2.8rem, 6.5vw, 5.2rem)', marginTop: '0.45rem' }}
+            style={{ fontSize: 'clamp(2.6rem, 6vw, 4.8rem)', marginTop: '0.45rem' }}
           >
             {project.client}
           </h1>
@@ -37,21 +38,8 @@ export function FreelanceDetail() {
             {project.title} — {project.shortDesc}
           </p>
 
-          <div
-            className={project.screenshots.length > 1 ? 'poster-grid-2' : ''}
-            style={{ marginTop: '2rem', ...(project.screenshots.length === 1 ? { maxWidth: '900px' } : {}) }}
-          >
-            {project.screenshots.map((shot) => (
-              <div key={shot.url} className="browser-preview">
-                <div className="browser-top">
-                  <span>{shot.url}</span>
-                  <a href={shot.url} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink size={13} />
-                  </a>
-                </div>
-                <img src={assetUrl(shot.src)} alt={`${project.client} — ${shot.label}`} />
-              </div>
-            ))}
+          <div style={{ marginTop: '1.75rem' }}>
+            <ImageSlideshow images={gallery} title={project.client} />
           </div>
         </div>
       </section>
@@ -94,32 +82,34 @@ export function FreelanceDetail() {
                 ))}
               </div>
 
-              <div className="resume-sidebar-actions" style={{ marginTop: '1.35rem' }}>
-                {project.liveLinks.map((l) => (
-                  <a
-                    key={l.url}
-                    href={l.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="c-btn c-btn-white c-btn-sm"
-                  >
-                    <ExternalLink size={13} />
-                    <span>{l.label}</span>
-                  </a>
-                ))}
-                {project.repos.map((r) => (
-                  <a
-                    key={r.url}
-                    href={r.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="c-btn c-btn-outline c-btn-sm"
-                  >
-                    <ExternalLink size={13} />
-                    <span>{r.label}</span>
-                  </a>
-                ))}
-              </div>
+              {(project.liveLinks?.length > 0 || project.repos?.length > 0) && (
+                <div className="resume-sidebar-actions" style={{ marginTop: '1.35rem' }}>
+                  {project.liveLinks?.map((l) => (
+                    <a
+                      key={l.url}
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="c-btn c-btn-white c-btn-sm"
+                    >
+                      <ExternalLink size={13} />
+                      <span>{l.label}</span>
+                    </a>
+                  ))}
+                  {project.repos?.map((r) => (
+                    <a
+                      key={r.url}
+                      href={r.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="c-btn c-btn-outline c-btn-sm"
+                    >
+                      <ExternalLink size={13} />
+                      <span>{r.label}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
             </aside>
           </div>
 
