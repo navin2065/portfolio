@@ -62,18 +62,18 @@ export const SKILL_CATEGORIES = [
   },
 ];
 
-/* Exact "Continue Exploring" horizontal poster cards matching reference video strip 2 */
+/* Quick section navigation poster cards */
 export const EXPLORE_CARDS = [
   {
-    eyebrow: 'SEASON 01',
-    title: 'THE FULL STORY',
-    meta: 'Resume · Career Profile',
-    to: '/#full-story',
+    eyebrow: 'PROFILE',
+    title: 'RESUME & BIO',
+    meta: 'Complete Career Profile',
+    to: '/#resume',
     gradient: 'linear-gradient(135deg, #2d1b4e 0%, #110c1c 100%)',
     accent: '#8b5cf6',
   },
   {
-    eyebrow: 'CASE STUDIES',
+    eyebrow: 'PROJECTS',
     title: 'MY PROJECTS',
     meta: '5 Enterprise & AI Systems',
     to: '/projects',
@@ -81,7 +81,7 @@ export const EXPLORE_CARDS = [
     accent: '#e50914',
   },
   {
-    eyebrow: 'CAPABILITIES',
+    eyebrow: 'SKILLS',
     title: 'MY SKILLS',
     meta: '6 Technical Domains',
     to: '/skills',
@@ -89,7 +89,7 @@ export const EXPLORE_CARDS = [
     accent: '#3b82f6',
   },
   {
-    eyebrow: 'CAREER',
+    eyebrow: 'EXPERIENCE',
     title: 'EXPERIENCE',
     meta: 'DVein Innovations · Lead',
     to: '/experience',
@@ -97,16 +97,16 @@ export const EXPLORE_CARDS = [
     accent: '#dc2626',
   },
   {
-    eyebrow: 'CLIENT WORK',
-    title: 'FREELANCE',
+    eyebrow: 'FREELANCE',
+    title: 'CLIENT WORK',
     meta: '2 Live Billing Platforms',
     to: '/freelance',
     gradient: 'linear-gradient(135deg, #12312e 0%, #081211 100%)',
     accent: '#14b8a6',
   },
   {
-    eyebrow: 'DIRECT',
-    title: 'CONTACT',
+    eyebrow: 'CONTACT',
+    title: 'GET IN TOUCH',
     meta: 'Email · Phone · Links',
     to: '/contact',
     gradient: 'linear-gradient(135deg, #2b2316 0%, #100e0a 100%)',

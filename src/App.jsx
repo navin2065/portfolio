@@ -18,7 +18,7 @@ import { Skills } from './pages/Skills';
 import { Contact } from './pages/Contact';
 import { NotFound } from './pages/NotFound';
 
-const INTRO_KEY = 'navin_series_intro_seen';
+const INTRO_KEY = 'navin_portfolio_intro_seen';
 
 function hasSeenIntro() {
   try {

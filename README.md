@@ -1,6 +1,6 @@
 # Navin V — Developer Portfolio
 
-Cinematic streaming-original style personal portfolio for **Navin V** (Java Full Stack Developer, Software Developer at DVein Innovations Pvt. Ltd., Team Lead, Technical Mentor, and Freelance Developer).
+Personal developer portfolio for **Navin V** (Java Full Stack Developer, Software Developer at DVein Innovations Pvt. Ltd., Team Lead, Technical Mentor, and Freelance Developer).
 
 **Live URL:** https://navin2065.github.io/portfolio/  
 **Repository:** https://github.com/navin2065/portfolio

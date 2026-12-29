@@ -1,8 +1,8 @@
 export const PROFILE = {
   name: 'Navin V',
   displayName: 'NAVIN V',
-  originalTag: 'A NAVIN ORIGINAL',
-  seriesTag: 'THE SERIES',
+  introEyebrow: "HELLO, I'M",
+  introRole: 'JAVA FULL STACK DEVELOPER',
   primaryRole: 'Java Full Stack Developer',
   roleLine: 'FULL STACK DEVELOPER  /  TEAM LEAD  /  FREELANCE',
   location: 'Chennai, Tamil Nadu, India',
