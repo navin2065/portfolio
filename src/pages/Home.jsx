@@ -1,15 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight, Github, Linkedin, Mail, Play } from 'lucide-react';
+import { ArrowRight, ChevronRight, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE, EXPERIENCE, EDUCATION } from '../data/profile';
 import { PROJECTS } from '../data/projects';
 import { FREELANCE_PROJECTS } from '../data/freelance';
 import { EXPLORE_CARDS, SKILL_CATEGORIES } from '../data/skills';
-import { assetUrl } from '../utils/assets';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { Reveal } from '../components/common/Reveal';
 import { ResumeButton } from '../components/common/ResumeButton';
+import { Portrait3D } from '../components/common/Portrait3D';
 import { PosterCard } from '../components/projects/PosterCard';
 import { FreelancePoster } from '../components/projects/FreelancePoster';
 
@@ -23,7 +23,7 @@ export function Home() {
 
   return (
     <>
-      {/* 1. STREAMING-ORIGINAL HERO (Exact Video Strip 2 Frame 1) */}
+      {/* 1. HERO SECTION */}
       <section className="cinema-hero">
         <div className="cinema-hero-aura" aria-hidden="true" />
         <div className="container">
@@ -34,13 +34,13 @@ export function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="series-mark">
-                <span className="series-n">N</span>
-                <span>PORTFOLIO</span>
+              <div className="portfolio-eyebrow">
+                <span className="eyebrow-dash" aria-hidden="true" />
+                <span>DEVELOPER PORTFOLIO</span>
               </div>
 
               <h1 className="hero-name-title">{PROFILE.displayName}</h1>
-              <div className="hero-series-sub">{PROFILE.seriesTag}</div>
+              <div className="hero-series-sub">{PROFILE.introRole}</div>
 
               <div className="hero-meta-strip">
                 {PROFILE.heroMeta.map((item, idx) => (
@@ -58,8 +58,8 @@ export function Home() {
 
               <div className="hero-btn-row">
                 <Link to="/projects" className="c-btn c-btn-white">
-                  <Play size={14} fill="currentColor" strokeWidth={0} />
                   <span>Explore Work</span>
+                  <ArrowRight size={15} />
                 </Link>
                 <ResumeButton label="View Resume" variant="ghost" />
 
@@ -87,17 +87,14 @@ export function Home() {
               </div>
             </motion.div>
 
-            {/* Right: Seamless transparent cutout portrait — NO frame, NO box, NO badges */}
+            {/* Right: Interactive 3D Rotatable Portrait Cutout */}
             <motion.div
               className="cinema-hero-portrait"
               initial={{ opacity: 0, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             >
-              <img
-                src={assetUrl('images/navin-cutout.png')}
-                alt="Navin V — Java Full Stack Developer"
-              />
+              <Portrait3D />
             </motion.div>
           </div>
         </div>
@@ -105,10 +102,10 @@ export function Home() {
 
       <div className="hairline" />
 
-      {/* 2. CONTINUE EXPLORING HORIZONTAL STRIP (Exact Video Strip 2 Frames 1–3) */}
+      {/* 2. EXPLORE SECTIONS STRIP */}
       <section className="explore-section">
         <div className="container">
-          <h2 className="explore-heading">Continue Exploring</h2>
+          <h2 className="explore-heading">Explore Sections</h2>
           <div className="explore-row">
             {EXPLORE_CARDS.map((card, idx) => (
               <motion.div
@@ -137,18 +134,20 @@ export function Home() {
 
       <div className="hairline" />
 
-      {/* 3. THE FULL STORY — EDITORIAL ONE-PAGE RESUME (Exact Video Strip 2 Frames 4–5) */}
-      <section className="full-story-section" id="full-story">
+      {/* 3. RESUME & PROFILE */}
+      <section className="full-story-section" id="resume">
         <div className="container">
           <div>
-            <span className="section-label">The Documentary</span>
-            <h2 className="display-heading" style={{ fontSize: 'clamp(2.8rem, 6vw, 4.6rem)', marginTop: '0.35rem' }}>
-              THE FULL STORY
+            <span className="section-label">Curriculum Vitae</span>
+            <h2
+              className="display-heading"
+              style={{ fontSize: 'clamp(2.8rem, 6vw, 4.6rem)', marginTop: '0.35rem' }}
+            >
+              RESUME &amp; PROFILE
             </h2>
           </div>
 
           <div className="full-story-grid">
-            {/* Editorial Resume Sheet */}
             <div className="resume-sheet">
               <div className="resume-sheet-header">
                 <div className="resume-sheet-name">{PROFILE.displayName}</div>
@@ -247,11 +246,10 @@ export function Home() {
               </div>
             </div>
 
-            {/* Right Sidebar matching Video Strip 2 Frame 5 */}
             <aside className="resume-sidebar">
-              <h3>Story unfolds on one page</h3>
+              <h3>Complete Profile</h3>
               <p>
-                Download the complete resume PDF or browse individual project case studies and live
+                Download the latest resume PDF or explore individual project case studies and live
                 client deliveries.
               </p>
 
@@ -277,7 +275,7 @@ export function Home() {
 
       <div className="hairline" />
 
-      {/* 4. SELECTED PROJECTS ROW */}
+      {/* 4. SELECTED PROJECTS */}
       <section className="section-space">
         <div className="container">
           <div className="section-head-row">
@@ -302,7 +300,7 @@ export function Home() {
 
       <div className="hairline" />
 
-      {/* 5. INDEPENDENT FREELANCE ROW */}
+      {/* 5. FREELANCE WORK */}
       <section className="section-space">
         <div className="container">
           <div className="section-head-row">

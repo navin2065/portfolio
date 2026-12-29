@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { assetUrl } from '../../utils/assets';
 
 export function FreelancePoster({ project }) {
@@ -13,7 +13,7 @@ export function FreelancePoster({ project }) {
           loading="lazy"
         />
         <span className="poster-play-badge" aria-hidden="true">
-          <Play size={13} fill="currentColor" strokeWidth={0} />
+          <ArrowUpRight size={15} />
         </span>
       </Link>
 
