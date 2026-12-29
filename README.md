@@ -7,10 +7,10 @@ Personal developer portfolio for **Navin V** (Java Full Stack Developer, Softwar
 
 ## Resume PDF
 
-Place your final updated resume PDF at:
+Active resume PDF served by Download / View Resume buttons:
 
 ```text
-public/resume/Navin_V_Resume.pdf
+public/resume/Navin_V_DA.pdf
 ```
 
 ## Development & Build

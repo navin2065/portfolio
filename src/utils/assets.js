@@ -5,5 +5,5 @@ export function assetUrl(relativePath) {
   return `${cleanBase}${cleanPath}`;
 }
 
-export const RESUME_FILENAME = 'Navin_V_Resume.pdf';
+export const RESUME_FILENAME = 'Navin_V_DA.pdf';
 export const RESUME_PATH = assetUrl(`resume/${RESUME_FILENAME}`);

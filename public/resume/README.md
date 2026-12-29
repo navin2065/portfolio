@@ -1,17 +1,15 @@
 # Resume Directory
 
-Place your final updated resume PDF inside this directory using the exact filename:
+Active downloadable resume PDF:
 
 ```text
-Navin_V_Resume.pdf
+Navin_V_DA.pdf
 ```
 
 Full path:
 
 ```text
-NavinPortfolio/public/resume/Navin_V_Resume.pdf
+portfolio/public/resume/Navin_V_DA.pdf
 ```
 
-Once placed and deployed, every **Download Resume** button across the Home hero, Navigation bar, About page, and Contact CTA will automatically verify and download `Navin_V_Resume.pdf`.
-
-Until the PDF is added, clicking **Download Resume** opens an informative modal instead of serving an empty file or a 404 error.
+Every **Download Resume** / **View Resume** button across the portfolio downloads this exact file (`Navin_V_DA.pdf`). Replace this file with a newer version using the same name to update it everywhere automatically.
